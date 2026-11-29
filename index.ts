@@ -1,0 +1,39 @@
+import express from "express";
+import cors from "cors";
+import db from "./Kambaz/Database";
+import UserRoutes from "./Kambaz/Users/routes";
+import CoursesRoutes from "./Kambaz/Courses/routes";
+import ModulesRoutes from "./Kambaz/Modules/routes";
+import AssignmentRoutes from "./Kambaz/Assignments/routes";
+import Lab5 from "./Lab5";
+import Hello from "./Hello";
+import "dotenv/config";
+import session from "express-session";
+const app = express();
+app.use(
+  cors({
+    credentials: true,
+    origin: process.env.CLIENT_URL || "http://localhost:3000",
+  }),
+);
+const sessionOptions: session.SessionOptions = {
+  secret: process.env.SESSION_SECRET || "kambaz",
+  resave: false,
+  saveUninitialized: false,
+};
+if (process.env.SERVER_ENV !== "development") {
+  sessionOptions.proxy = true;
+  sessionOptions.cookie = {
+    sameSite: "none",
+    secure: true,
+  };
+}
+app.use(session(sessionOptions));
+app.use(express.json());
+Lab5(app);
+Hello(app);
+UserRoutes(app, db);
+CoursesRoutes(app, db);
+ModulesRoutes(app, db);
+AssignmentRoutes(app, db);
+app.listen(process.env.PORT || 4000);
