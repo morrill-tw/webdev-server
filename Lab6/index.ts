@@ -14,7 +14,7 @@ export default function Lab6(app: Express) {
         : "DATABASE_CONNECTION_STRING is NOT set (using local fallback)",
     ];
     res.json({
-      mongo: state,
+      mongo: mongoose.connection.readyState === 1,
       database: mongoose.connection.name,
       connectionStringSet,
       note: notes.join("; "),
