@@ -79,6 +79,7 @@ export default function UserRoutes(app) {
     res.json(user);
   };
   app.post("/api/users", createUser);
+  app.get("/api/users/profile", profile);
   app.get("/api/users/:userId", findUserById);
   app.delete("/api/users/:userId", deleteUser);
   app.get("/api/users", findAllUsers);
@@ -86,5 +87,4 @@ export default function UserRoutes(app) {
   app.post("/api/users/signup", signup);
   app.post("/api/users/signin", signin);
   app.post("/api/users/signout", signout);
-  app.get("/api/users/profile", profile);
 }
