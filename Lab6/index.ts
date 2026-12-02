@@ -1,5 +1,6 @@
 import type { Express, Response } from "express";
 import mongoose from "mongoose";
+import Lab6Todos from "./todos";
 
 const STATES = ["disconnected", "connected", "connecting", "disconnecting"];
 
@@ -21,4 +22,5 @@ export default function Lab6(app: Express) {
     });
   };
   app.get("/lab6/status", connectionStatus);
+  Lab6Todos(app);
 }
