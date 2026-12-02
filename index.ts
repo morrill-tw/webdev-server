@@ -6,6 +6,7 @@ import CoursesRoutes from "./Kambaz/Courses/routes";
 import ModulesRoutes from "./Kambaz/Modules/routes";
 import AssignmentRoutes from "./Kambaz/Assignments/routes";
 import Lab5 from "./Lab5";
+import Lab6 from "./Lab6";
 import Hello from "./Hello";
 import "dotenv/config";
 import session from "express-session";
@@ -36,6 +37,7 @@ if (process.env.SERVER_ENV !== "development") {
 app.use(session(sessionOptions));
 app.use(express.json());
 Lab5(app);
+Lab6(app);
 Hello(app);
 UserRoutes(app);
 CoursesRoutes(app);
