@@ -15,5 +15,5 @@ export default function Lab6(app: Express) {
           : `MongoDB connection is ${state}`,
     });
   };
-  app.get("/lab6/connection", connectionStatus);
+  app.get("/lab6/status", connectionStatus);
 }
