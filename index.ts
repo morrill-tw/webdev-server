@@ -9,6 +9,11 @@ import Lab5 from "./Lab5";
 import Hello from "./Hello";
 import "dotenv/config";
 import session from "express-session";
+import mongoose from "mongoose";
+
+const CONNECTION_STRING =
+  process.env.DATABASE_CONNECTION_STRING || "mongodb://127.0.0.1:27017/kambaz";
+await mongoose.connect(CONNECTION_STRING);
 const app = express();
 app.use(
   cors({
@@ -32,7 +37,7 @@ app.use(session(sessionOptions));
 app.use(express.json());
 Lab5(app);
 Hello(app);
-UserRoutes(app, db);
+UserRoutes(app);
 CoursesRoutes(app, db);
 ModulesRoutes(app, db);
 AssignmentRoutes(app, db);
