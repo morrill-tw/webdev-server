@@ -1,18 +1,23 @@
-import type { Express, Request, Response } from "express";
+import type { Express, Response } from "express";
 import mongoose from "mongoose";
 
 const STATES = ["disconnected", "connected", "connecting", "disconnecting"];
 
 export default function Lab6(app: Express) {
-  const connectionStatus = (req: Request, res: Response) => {
+  const connectionStatus = (_req: unknown, res: Response) => {
     const state = STATES[mongoose.connection.readyState] ?? "unknown";
+    const connectionStringSet = Boolean(process.env.DATABASE_CONNECTION_STRING);
+    const notes = [
+      `Mongoose is ${state}`,
+      connectionStringSet
+        ? "DATABASE_CONNECTION_STRING is set"
+        : "DATABASE_CONNECTION_STRING is NOT set (using local fallback)",
+    ];
     res.json({
       mongo: state,
       database: mongoose.connection.name,
-      note:
-        state === "connected"
-          ? "MongoDB connection is healthy"
-          : `MongoDB connection is ${state}`,
+      connectionStringSet,
+      note: notes.join("; "),
     });
   };
   app.get("/lab6/status", connectionStatus);
