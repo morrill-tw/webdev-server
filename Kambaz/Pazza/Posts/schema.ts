@@ -4,11 +4,9 @@ const schema = new mongoose.Schema(
     _id: String,
     summary: String,
     details: String,
-    author: { type: String, ref: "CourseModel" },
-    course: String,
-    folders: [], // List of folder ids (strings), must have at least one
+    author: { type: String, ref: "UserModel" },
+    course: { type: String, ref: "CourseModel" },
     views: Number,
-    time_posted: String,
     post_type: {
       type: String,
       enum: ["QUESTION", "NOTE"],
@@ -22,7 +20,7 @@ const schema = new mongoose.Schema(
     recipients: [String], // List of user ids (strings) to use if audience type is SELECTION
   },
   {
-    collection: "modules",
+    collection: "pazza_posts",
     timestamps: { createdAt: "time_posted", updatedAt: false },
   },
 );

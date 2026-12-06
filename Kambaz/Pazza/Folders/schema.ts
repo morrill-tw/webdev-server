@@ -6,7 +6,7 @@ const schema = new mongoose.Schema(
     name: String,
     course: String,
   },
-  { collection: "piazza_folders" },
+  { collection: "pazza_folders" },
 );
 
 export default schema;

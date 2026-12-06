@@ -1,13 +1,11 @@
 import mongoose from "mongoose";
 
-const FolderAssignmentSchema = new mongoose.Schema(
+const schema = new mongoose.Schema(
   {
     folder: { type: String, ref: "FolderModel" },
-    post: { type: String, ref: "PiazzaPostModel" },
+    post: { type: String, ref: "PazzaPostModel" },
   },
-  { collection: "folder_assignments" },
+  { collection: "pazza_folder_assignments" },
 );
 
-FolderAssignmentSchema.index({ folder: 1, post: 1 }, { unique: true });
-
-export default FolderAssignmentSchema;
+export default schema;
