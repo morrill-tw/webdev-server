@@ -19,7 +19,7 @@ const schema = new mongoose.Schema(
     isResolved: Boolean, // Only relevant for FOLLOW_UP messages
   },
   {
-    collection: "pazza_reponses",
+    collection: "pazza_responses",
     timestamps: { createdAt: "time_posted", updatedAt: false },
   },
 );

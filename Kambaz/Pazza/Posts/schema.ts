@@ -6,7 +6,7 @@ const schema = new mongoose.Schema(
     details: String,
     author: { type: String, ref: "UserModel" },
     course: { type: String, ref: "CourseModel" },
-    views: Number,
+    viewedBy: [String], // List of user ids that have viewed the post
     post_type: {
       type: String,
       enum: ["QUESTION", "NOTE"],

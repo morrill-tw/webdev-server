@@ -1,5 +1,6 @@
 import { v4 as uuidv4 } from "uuid";
 import model from "./model";
+import postsModel from "../Posts/model";
 export default function PazzaMessageResponsesDao() {
   function findResponsesForPost(postId) {
     return model.find({ post: postId });
@@ -7,7 +8,10 @@ export default function PazzaMessageResponsesDao() {
   function findResponseById(responseId) {
     return model.findById(responseId);
   }
-  // Deletes a response along with every reply nested beneath it
+  async function findResponsesForCourse(courseId) {
+    const posts = await postsModel.find({ course: courseId }, { _id: 1 });
+    return model.find({ post: { $in: posts.map((post) => post._id) } });
+  }
   async function deleteResponseThread(responseId) {
     const replies = await model.find({ parentMessage: responseId });
     for (const reply of replies) {
@@ -31,6 +35,7 @@ export default function PazzaMessageResponsesDao() {
   return {
     deleteResponsesForPost,
     findResponsesForPost,
+    findResponsesForCourse,
     findResponseById,
     deleteResponseThread,
     createResponse,

@@ -80,7 +80,15 @@ export default function PazzaFolderRoutes(app) {
     }
     res.json(folder);
   };
+  const findFoldersForPost = async (req, res) => {
+    if (!requireUser(req, res)) return;
+    const folders = await folderAssignmentsDao.findFoldersForPost(
+      req.params.postId,
+    );
+    res.json(folders.filter(Boolean));
+  };
   app.get("/api/courses/:courseId/folders", findFoldersForCourse);
+  app.get("/api/posts/:postId/folders", findFoldersForPost);
   app.get("/api/folders/:folderId", findFolderById);
   app.put("/api/folders/:folderId", updateFolder);
   app.delete("/api/folders/:folderId", deleteFolder);

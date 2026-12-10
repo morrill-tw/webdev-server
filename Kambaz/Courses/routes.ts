@@ -1,8 +1,10 @@
 import EnrollmentsDao from "../Enrollments/dao";
 import CoursesDao from "./dao";
+import PazzaFoldersDao from "../Pazza/Folders/dao";
 
 export default function CourseRoutes(app) {
   const dao = CoursesDao();
+  const pazzaFoldersDao = PazzaFoldersDao();
   const enrollmentsDao = EnrollmentsDao();
   const findAllCourses = async (req, res) => {
     const courses = await dao.findAllCourses();
@@ -23,6 +25,7 @@ export default function CourseRoutes(app) {
   };
   const createCourse = async (req, res) => {
     const newCourse = await dao.createCourse(req.body);
+    await pazzaFoldersDao.createDefaultFoldersForCourse(newCourse._id);
     const currentUser = req.session["currentUser"];
     if (currentUser) {
       await enrollmentsDao.enrollUserInCourse(currentUser._id, newCourse._id);
